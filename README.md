@@ -1,6 +1,6 @@
 # Empresa de Trading (simulação)
 
-> **[Quinto resultado (v0.5)](RESULTADOS_v0.5.md):** a Luna sem calendário com bloqueio de shorts fez Sharpe +1,07 nas 84 semanas de 2024-2025 (BTC: +0,76), ainda a confirmar na prova 2026; a regra fixa de pânico não operou. Anteriores: [v0.4](RESULTADOS_v0.4.md), [v0.3](RESULTADOS_v0.3.md), [v0.2](RESULTADOS_v0.2.md), [v0.1](RESULTADOS.md).
+> **[Prova 2026](RESULTADOS_prova_2026.md):** os dois candidatos foram reprovados em 46 semanas nunca vistas (BTC -41,7%): a Luna + bloqueio perdeu 37,3%, e a Régua perdeu 19,6%, menos que o BTC. Versões: [v0.5](RESULTADOS_v0.5.md), [v0.4](RESULTADOS_v0.4.md), [v0.3](RESULTADOS_v0.3.md), [v0.2](RESULTADOS_v0.2.md), [v0.1](RESULTADOS.md).
 
 Laboratório para testar estratégias de trade com dados históricos, organizado como uma empresa:
 

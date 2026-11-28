@@ -1,5 +1,7 @@
 # Quinto resultado (v0.5)
 
+> **Atualização:** a prova 2026 já foi rodada e os dois candidatos foram reprovados. Veja [RESULTADOS_prova_2026.md](RESULTADOS_prova_2026.md).
+
 **Resumo:**
 
 - **A "Luna sem calendário + bloqueio de shorts" teve o melhor resultado do projeto até aqui.** Na amostra B, ela fez Sharpe +1,07, acima do BTC (+0,76), com queda máxima de só 14,5%, contra 37,5% do BTC. Foi positiva em 4 de 5 janelas e melhorou também no treino. Ainda perde do BTC no retorno médio por semana (-0,19%), porque fica de fora em parte das altas.
