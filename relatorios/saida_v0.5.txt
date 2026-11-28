@@ -1,0 +1,106 @@
+Carregando dados...
+
+(DSR leva em conta 558 tentativas desde a v0.1.)
+
+=== Treino 2021-2023 (156 semanas) ===
+                                         Semanas Ganhou do Bench Excesso médio Retorno encadeado Queda máxima Sharpe (anual) Capture Downside DSR
+Régua (regressão logística)                  156             48%        +0.11%           +48.28%      -62.24%           0.57     -5%     -17%  2%
+Luna (LightGBM + meta-labeling)              156             50%        -0.06%           +20.41%      -37.87%           0.37     +3%      -2%  1%
+Luna sem calendário + bloqueio de shorts     156             48%        -0.16%            +7.12%      -32.65%           0.22     +5%      +3%  0%
+Pânico (Régua compradora de pânico)          156             51%        -0.24%            +0.00%       +0.00%           0.00     +0%      -0%  0%
+Luna sem calendário                          156             46%        -0.39%           -27.17%      -38.23%          -0.36     -2%      +3%  0%
+Retorno médio por semana em cada regime:
+Bot            Luna (LightGBM + meta-labeling) Luna sem calendário Luna sem calendário + bloqueio de shorts Pânico (Régua compradora de pânico) Régua (regressão logística)
+Regime                                                                                                                                                                     
+Alta forte                              +0.42%              +0.51%                                   +1.45%                              +0.00%                      -0.17%
+Alta moderada                           -0.03%              -0.92%                                   -0.75%                              +0.00%                      -0.27%
+Lateral                                 -0.17%              -0.24%                                   -0.36%                              +0.00%                      -1.06%
+Queda moderada                          +0.40%              -0.47%                                   -0.02%                              +0.00%                      -0.00%
+Queda forte                             +0.30%              -0.06%                                   -0.29%                              +0.00%                      +3.08%
+
+=== Amostra B 2024-2025 (84 semanas) ===
+                                         Semanas Ganhou do Bench Excesso médio Retorno encadeado Queda máxima Sharpe (anual) Capture Downside DSR
+Luna sem calendário + bloqueio de shorts      84             46%        -0.19%           +39.73%      -14.52%           1.07     +9%     -10%  3%
+Luna sem calendário                           84             44%        -0.47%            +6.89%      -21.08%           0.28     -5%     -15%  0%
+Régua (regressão logística)                   84             43%        -0.48%            +8.14%      -18.45%           0.31     +6%      +0%  0%
+Pânico (Régua compradora de pânico)           84             51%        -0.63%            +0.00%       +0.00%           0.00     +0%      -0%  0%
+Luna (LightGBM + meta-labeling)               84             43%        -0.84%           -20.87%      -31.68%          -0.41     -6%      +3%  0%
+Retorno médio por semana em cada regime:
+Bot            Luna (LightGBM + meta-labeling) Luna sem calendário Luna sem calendário + bloqueio de shorts Pânico (Régua compradora de pânico) Régua (regressão logística)
+Regime                                                                                                                                                                     
+Alta forte                              +1.06%              +0.65%                                   +1.28%                              +0.00%                      +1.63%
+Alta moderada                           -1.92%              -1.81%                                   -0.73%                              +0.00%                      -1.42%
+Lateral                                 +0.43%              +0.59%                                   +0.65%                              +0.00%                      -1.11%
+Queda moderada                          -0.27%              -0.39%                                   -0.27%                              +0.00%                      +0.58%
+Queda forte                             -1.37%              +1.58%                                   +1.04%                              +0.00%                      +1.48%
+
+Sharpe anual por janela:
+                                           2021   2022   2023 2024 (B) 2025 (B) Janelas positivas
+Régua (regressão logística)               +1.28  +1.03  -1.35    +0.49    +0.13                 4
+Luna (LightGBM + meta-labeling)           +1.53  -0.13  -0.51    -0.60    -0.15                 1
+Pânico (Régua compradora de pânico)       +0.00  +0.00  +0.00    +0.00    +0.00                 0
+Luna sem calendário                       -0.33  +0.74  -1.14    +0.09    +0.58                 3
+Luna sem calendário + bloqueio de shorts  +0.81  +0.04  -0.30    +0.96    +1.17                 4
+
+
+######## 1. RÉGUA COMPRADORA DE PÂNICO ########
+Sinais e operações por ano:
+      Candles com sinal
+ano                    
+2020                 21
+2021                  6
+2022                182
+2023                 36
+2024                 27
+2025                  5
+
+Robustez sem as melhores operações, Treino 2021-2023:
+                      Régua (regressão logística)
+Operações                                651.0000
+Soma                                       0.5704
+Sem a melhor                               0.5386
+Sem as 5 melhores                          0.4138
+Sem as 10 melhores                         0.2618
+Mediana por operação                       0.0032
+Média aparada 10%                          0.0016
+Acerto                                     0.5376
+
+Robustez sem as melhores operações, Amostra B 2024-2025:
+                      Régua (regressão logística)
+Operações                                270.0000
+Soma                                       0.1399
+Sem a melhor                               0.1100
+Sem as 5 melhores                         -0.0077
+Sem as 10 melhores                        -0.1510
+Mediana por operação                       0.0039
+Média aparada 10%                          0.0013
+Acerto                                     0.5370
+
+Teste de sensibilidade (Sharpe anual; os limites oficiais são faixa 0,20 e p70):
+                          Treino 2021-2023 Amostra B 2024-2025 Operações (total)
+faixa <= 0.10, vol >= p60            +0.00               +0.00                 0
+faixa <= 0.10, vol >= p70            +0.00               +0.00                 0
+faixa <= 0.10, vol >= p80            +0.00               +0.00                 0
+faixa <= 0.20, vol >= p60            +0.00               +0.00                 0
+faixa <= 0.20, vol >= p70            +0.00               +0.00                 0
+faixa <= 0.20, vol >= p80            +0.00               +0.00                 0
+faixa <= 0.30, vol >= p60            +0.00               +0.00                 0
+faixa <= 0.30, vol >= p70            +0.00               +0.00                 0
+faixa <= 0.30, vol >= p80            +0.00               +0.00                 0
+
+
+######## 2. LUNA SEM CALENDÁRIO: COM E SEM BLOQUEIO DE SHORTS ########
+
+Treino 2021-2023: candles com venda bloqueada: 589 | vendas da Luna sem calendário: 234, soma -12.1%
+                                         Sharpe Excesso médio Queda máxima
+Luna sem calendário                       -0.36        -0.39%       -38.2%
+Luna sem calendário + bloqueio de shorts  +0.22        -0.16%       -32.6%
+Luna (LightGBM + meta-labeling)           +0.37        -0.06%       -37.9%
+
+Amostra B 2024-2025: candles com venda bloqueada: 437 | vendas da Luna sem calendário: 144, soma -9.2%
+                                         Sharpe Excesso médio Queda máxima
+Luna sem calendário                       +0.28        -0.47%       -21.1%
+Luna sem calendário + bloqueio de shorts  +1.07        -0.19%       -14.5%
+Luna (LightGBM + meta-labeling)           -0.41        -0.84%       -31.7%
+
+Tabelas em D:\Trading Bot\empresa_trading\relatorios. Lembrete: resultado passado não garante resultado futuro.
