@@ -23,6 +23,11 @@ class EstagiarioML:
     descricao = ""
     parametros: dict = {}
 
+    def selecionar_colunas(self, colunas):
+        """Por padrão, as mesmas features da v0.2 (sem as colunas short_ da Régua 2)."""
+        from ml.features import colunas_padrao
+        return colunas_padrao(colunas)
+
     def treinar(self, X, y, peso):
         raise NotImplementedError
 
@@ -114,6 +119,47 @@ class Regua(EstagiarioML):
         Xc = np.clip(X, -1e6, 1e6)
         self.modelo.fit(Xc, y + 1, logisticregression__sample_weight=peso)
         return self
+
+    def prever(self, X):
+        return self.modelo.predict_proba(np.clip(X, -1e6, 1e6))
+
+
+class Regua2(EstagiarioML):
+    """Régua 2 (v0.3): linha própria de evolução da Régua, sem tocar na original.
+
+    Continua sendo um modelo linear (não vira uma cópia da Luna), mas com:
+    - features próprias para short (colunas short_: queda rápida, rompimento de fundo,
+      funding lotado, open interest subindo com preço caindo, candles de liquidação...);
+    - regularização elastic-net (L1 + L2), que zera features inúteis e reduz o ruído
+      que faz a Régua original perder nas altas e laterais;
+    - C e l1_ratio escolhidos com os 2 anos anteriores (aninhado, como o Xavier).
+    """
+    nome = "Régua 2 (logística elastic-net + features de short)"
+    descricao = "Evolução independente da Régua, focada em identificar boas oportunidades de short."
+    padrao = {"C": 0.05, "l1_ratio": 0.5}
+
+    def __init__(self, **params):
+        self.parametros = {**self.padrao, **params}
+
+    def selecionar_colunas(self, colunas):
+        return list(colunas)
+
+    def treinar(self, X, y, peso):
+        from sklearn.impute import SimpleImputer
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+        self.modelo = make_pipeline(
+            SimpleImputer(strategy="median", keep_empty_features=True), StandardScaler(),
+            LogisticRegression(penalty="elasticnet", solver="saga", C=self.parametros["C"],
+                               l1_ratio=self.parametros["l1_ratio"], max_iter=300, tol=1e-3))
+        # 1 a cada 4 horas: os rótulos de 24h se sobrepõem tanto que quase não se perde informação,
+        # e o elastic-net (solver saga) fica ~4x mais rápido
+        p = self.passo
+        self.modelo.fit(np.clip(X[::p], -1e6, 1e6), y[::p] + 1, logisticregression__sample_weight=peso[::p])
+        return self
+
+    passo = 4
 
     def prever(self, X):
         return self.modelo.predict_proba(np.clip(X, -1e6, 1e6))

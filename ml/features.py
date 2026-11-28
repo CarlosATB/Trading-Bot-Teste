@@ -121,4 +121,26 @@ def _montar(spot, eth, perp, funding, metricas):
         f["taker_ls"] = np.log(m["taker_ls"])
         f["taker_ls_24h"] = np.log(m["taker_ls"]).rolling(24).mean()
 
+    # --- v0.3: features de short, usadas SÓ pela Régua 2 (prefixo "short_").
+    # Os outros estagiários ignoram essas colunas, para continuarem idênticos à v0.2.
+    vol_ev = r1.ewm(span=168, min_periods=48).std()
+    f["short_queda_rapida_24h"] = (logc - np.log(spot["maxima"].rolling(24).max())) / (vol_ev * np.sqrt(24))
+    f["short_queda_rapida_72h"] = (logc - np.log(spot["maxima"].rolling(72).max())) / (vol_ev * np.sqrt(72))
+    f["short_rompeu_fundo_168h"] = (c < spot["minima"].rolling(168).min().shift(1)).astype(float)
+    f["short_abaixo_media_500"] = np.minimum(0, f["dist_media_500h"])
+    f["short_vol_expansao_baixa"] = (vol24 / vol168) * (logc.diff(24) < 0)
+    f["short_candle_liquidacao"] = np.minimum(0, r1 / vol_ev) * _z(np.log1p(spot["volume_usdt"]), 168).clip(lower=0)
+    f["short_venda_agressora_24h"] = -f["agressao_24h"]
+    f["short_semanas_caindo"] = (logc.diff(168) < 0).astype(float) + (logc.diff(168).shift(168) < 0)
+    if "funding_z" in f:
+        f["short_funding_lotado"] = f["funding_z"].clip(lower=0)  # muitos comprados alavancados pagando caro
+        f["short_basis_negativo"] = f["basis_z"].clip(upper=0)
+    if "oi_var_24h" in f:
+        f["short_oi_sobe_preco_cai"] = f["oi_var_24h"] * (logc.diff(24) < 0)
+
     return f.replace([np.inf, -np.inf], np.nan).astype("float32")
+
+
+def colunas_padrao(colunas):
+    """Colunas usadas por Xavier, Luna e Régua (as mesmas da v0.2)."""
+    return [c for c in colunas if not c.startswith("short_")]

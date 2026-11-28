@@ -44,7 +44,15 @@ Os estagiários de regras fixas viraram "veteranos" (`main.py`). A turma nova ap
 | **Luna** | LightGBM + meta-labeling (um segundo modelo aprende com as entradas que ela propôs e veta as ruins) |
 | **Régua** | Regressão logística. Não é estagiário: se um modelo complexo não ganha dela, está decorando o passado |
 
-Fases 2 e 3 (planejadas): Lucas (LSTM), Tereza (Transformer temporal) e Paulo (Reinforcement Learning, PPO).
+Lucas (LSTM) e Tereza (Transformer) foram **demitidos antes de começar** (decisão do dono, v0.3). Paulo (Reinforcement Learning, PPO) segue em aberto.
+
+**v0.3 (em preparação, `main_v03.py`):** quatro frentes.
+1. **Luna como referência:** ela não muda. A frente investiga por que ela melhorou (SHAP das features, operações, concentração em poucas semanas) e se repete o resultado em outra amostra.
+2. **Xavier em recuperação:** validação nos 2 anos anteriores, comparando três objetivos do Optuna (precisão, Sharpe, Sharpe com penalidade de drawdown) em várias janelas.
+3. **Comitê Luna + Régua + HOLD:** um detector de regime que só usa o passado decide quem opera. Para valer a pena, o comitê precisa superar a Luna sozinha.
+4. **Régua 2:** evolução independente da Régua, com features próprias de short e elastic-net. A Régua original não muda.
+
+Amostras novas: a **amostra B** (as 84 semanas de 2024 e 2025 que não foram sorteadas, nunca vistas) e a **prova 2026**, guardada para o fim. As 20 semanas sorteadas já foram vistas duas vezes e não entram mais nas decisões.
 
 **O que eles aprendem:** rótulos *triple-barrier*. Para cada hora, o preço bate primeiro a barreira de lucro, a de prejuízo ou a de tempo (24h)? As barreiras medem 1 desvio padrão esperado em 24h. O modelo devolve as três probabilidades.
 
