@@ -1,6 +1,6 @@
 # Empresa de Trading (simulação)
 
-> **[Segundo resultado (v0.2)](RESULTADOS_v0.2.md):** nenhum bot aprovado ainda; a Luna terminou a prova com diferença média positiva contra o BTC e passou a capturar 29% das altas. [Primeiro resultado (v0.1)](RESULTADOS.md).
+> **[Terceiro resultado (v0.3)](RESULTADOS_v0.3.md):** nas 84 semanas nunca vistas de 2024-2025, nenhum bot ganhou do BTC; a Luna não repetiu a v0.2 e a Régua original foi a mais robusta. Anteriores: [v0.2](RESULTADOS_v0.2.md), [v0.1](RESULTADOS.md).
 
 Laboratório para testar estratégias de trade com dados históricos, organizado como uma empresa:
 
@@ -46,7 +46,7 @@ Os estagiários de regras fixas viraram "veteranos" (`main.py`). A turma nova ap
 
 Lucas (LSTM) e Tereza (Transformer) foram **demitidos antes de começar** (decisão do dono, v0.3). Paulo (Reinforcement Learning, PPO) segue em aberto.
 
-**v0.3 (em preparação, `main_v03.py`):** quatro frentes.
+**v0.3 (`main_v03.py`, resultados em [RESULTADOS_v0.3.md](RESULTADOS_v0.3.md)):** quatro frentes.
 1. **Luna como referência:** ela não muda. A frente investiga por que ela melhorou (SHAP das features, operações, concentração em poucas semanas) e se repete o resultado em outra amostra.
 2. **Xavier em recuperação:** validação nos 2 anos anteriores, comparando três objetivos do Optuna (precisão, Sharpe, Sharpe com penalidade de drawdown) em várias janelas.
 3. **Comitê Luna + Régua + HOLD:** um detector de regime que só usa o passado decide quem opera. Para valer a pena, o comitê precisa superar a Luna sozinha.
