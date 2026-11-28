@@ -1,6 +1,6 @@
 # Empresa de Trading (simulação)
 
-> **[Terceiro resultado (v0.3)](RESULTADOS_v0.3.md):** nas 84 semanas nunca vistas de 2024-2025, nenhum bot ganhou do BTC; a Luna não repetiu a v0.2 e a Régua original foi a mais robusta. Anteriores: [v0.2](RESULTADOS_v0.2.md), [v0.1](RESULTADOS.md).
+> **[Quarto resultado (v0.4)](RESULTADOS_v0.4.md):** a Régua ganha comprando o pânico nas quedas fortes; a Luna sem calendário foi melhor nas semanas nunca vistas; nenhum comitê superou a Régua sozinha. Anteriores: [v0.3](RESULTADOS_v0.3.md), [v0.2](RESULTADOS_v0.2.md), [v0.1](RESULTADOS.md).
 
 Laboratório para testar estratégias de trade com dados históricos, organizado como uma empresa:
 

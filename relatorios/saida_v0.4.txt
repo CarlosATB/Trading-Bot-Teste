@@ -1,0 +1,215 @@
+Carregando dados...
+
+(DSR leva em conta 547 tentativas desde a v0.1.)
+
+=== Treino 2021-2023 (156 semanas) ===
+                                       Semanas Ganhou do Bench Excesso médio Retorno encadeado Queda máxima Sharpe (anual) Capture Downside DSR
+Comitê confiança (Luna, senão Régua)       156             47%        +0.18%           +59.69%      -63.93%           0.62     -7%     -21%  2%
+Régua + filtro de volatilidade             156             49%        +0.12%           +60.66%      -40.28%           0.77     -2%     -14%  4%
+Régua (regressão logística)                156             48%        +0.11%           +48.28%      -62.24%           0.57     -5%     -17%  2%
+Comitê v0.3 (detector LightGBM)            156             47%        +0.08%           +48.86%      -40.06%           0.64     +2%      -8%  2%
+Comitê simples (tendência 6 sem + vol)     156             50%        +0.01%           +38.24%      -29.73%           0.61     +3%      -5%  2%
+Luna (LightGBM + meta-labeling)            156             50%        -0.06%           +20.41%      -37.87%           0.37     +3%      -2%  1%
+Xavier [sharpe_dd] sem calendário          156             49%        -0.35%           -21.60%      -36.28%          -0.24     -4%      -1%  0%
+Luna sem calendário                        156             46%        -0.39%           -27.17%      -38.23%          -0.36     -2%      +3%  0%
+Xavier [sharpe_dd]                         156             45%        -0.63%           -49.50%      -57.55%          -0.89     -9%      +3%  0%
+
+=== Amostra B 2024-2025 (84 semanas) ===
+                                       Semanas Ganhou do Bench Excesso médio Retorno encadeado Queda máxima Sharpe (anual) Capture Downside DSR
+Comitê v0.3 (detector LightGBM)             84             42%        -0.47%            +7.95%      -23.52%           0.31     +7%      +0%  0%
+Luna sem calendário                         84             44%        -0.47%            +6.89%      -21.08%           0.28     -5%     -15%  0%
+Régua (regressão logística)                 84             43%        -0.48%            +8.14%      -18.45%           0.31     +6%      +0%  0%
+Régua + filtro de volatilidade              84             43%        -0.65%            -4.98%      -21.15%          -0.06     +2%      +4%  0%
+Comitê confiança (Luna, senão Régua)        84             39%        -0.66%            -9.00%      -27.22%          -0.04     +4%      +6%  0%
+Comitê simples (tendência 6 sem + vol)      84             40%        -0.69%            -9.24%      -25.61%          -0.12     -5%      -3%  0%
+Luna (LightGBM + meta-labeling)             84             43%        -0.84%           -20.87%      -31.68%          -0.41     -6%      +3%  0%
+Xavier [sharpe_dd]                          84             45%        -0.86%           -22.07%      -22.03%          -0.46    -10%      -2%  0%
+Xavier [sharpe_dd] sem calendário           84             44%        -1.00%           -30.45%      -37.55%          -0.72    -23%     -12%  0%
+
+Sharpe anual por janela:
+                                         2021   2022   2023 2024 (B) 2025 (B) Janelas positivas
+Luna (LightGBM + meta-labeling)         +1.53  -0.13  -0.51    -0.60    -0.15                 1
+Luna sem calendário                     -0.33  +0.74  -1.14    +0.09    +0.58                 3
+Régua (regressão logística)             +1.28  +1.03  -1.35    +0.49    +0.13                 4
+Régua + filtro de volatilidade          +1.19  +1.58  -0.97    +0.29    -0.54                 3
+Comitê simples (tendência 6 sem + vol)  +0.94  +1.60  -0.50    -0.13    -0.10                 2
+Comitê confiança (Luna, senão Régua)    +1.52  +0.87  -1.04    -0.34    +0.34                 3
+Comitê v0.3 (detector LightGBM)         +2.14  -0.53  +0.02    +0.61    -0.09                 3
+Xavier [sharpe_dd]                      -1.08  -0.77  -0.92    -1.11    +0.33                 1
+Xavier [sharpe_dd] sem calendário       -0.25  +0.47  -1.55    -1.94    +0.84                 2
+
+
+######## FRENTE 1: RÉGUA ORIGINAL ########
+
+As 10 melhores operações da Régua (treino + amostra B), com o contexto na entrada:
+            entrada   lado  tamanho  retorno motivo  horas      regime  posicao_faixa_168h  dist_media_168h  ls_contas  funding_z  negocios_z  ret_1008h  vol_anual
+2020-03-13 03:00:00 compra    0.174    0.034   alvo     11 Queda forte               0.197           -1.394        NaN     -1.349       3.071     -0.673      2.583
+2020-03-13 02:00:00 compra    0.199    0.033   alvo      1 Queda forte               0.010           -2.087        NaN     -1.353       2.803     -0.833      2.293
+2021-01-13 20:00:00 compra    0.359    0.032   alvo     19 Queda forte               0.484           -0.153      0.853      0.249      -0.199      0.644      1.627
+2022-05-12 12:00:00 compra    0.407    0.031   alvo     16 Queda forte               0.138           -0.877      0.483     -4.720       1.088     -0.504      1.280
+2022-05-12 06:00:00 compra    0.414    0.031   alvo      6 Queda forte               0.033           -1.263      0.714     -2.408       2.214     -0.552      1.235
+2021-01-22 01:00:00 compra    0.473    0.031   alvo      5 Queda forte               0.029           -1.221      0.625     -1.110       3.194      0.473      1.124
+2022-06-15 13:00:00 compra    0.494    0.031   alvo     10 Queda forte               0.101           -1.551      0.484     -2.086       1.081     -0.609      1.062
+2022-06-14 03:00:00 compra    0.566    0.031   alvo      3 Queda forte               0.065           -2.195      0.281     -0.271       2.340     -0.578      0.913
+2022-11-09 21:00:00 compra    0.581    0.031   alvo     17 Queda forte               0.023           -1.804      1.099     -6.872       1.154     -0.187      0.878
+2020-05-13 15:00:00 compra    0.598    0.030   alvo     18  Alta forte               0.495           -0.068        NaN      0.077       0.462      0.379      1.073
+
+Comparação com a média de todas as operações (contexto na entrada):
+                    10 melhores  todas
+posicao_faixa_168h        0.158  0.546
+dist_media_168h          -1.261  0.064
+ls_contas                 0.649  0.451
+funding_z                -1.984  0.133
+negocios_z                1.721  1.378
+ret_1008h                -0.244  0.085
+vol_anual                 1.407  0.599
+
+Percentil do filtro escolhido em cada período (0 = sem filtro): {'2020': 0, '2021': 35, '2022': 35, '2023': 35, '2024-25': 35}
+
+Robustez sem as melhores operações, Treino 2021-2023:
+                      Régua (regressão logística)  Régua + filtro de volatilidade
+Operações                                651.0000                        371.0000
+Soma                                       0.5704                          0.5891
+Sem a melhor                               0.5386                          0.5574
+Sem as 5 melhores                          0.4138                          0.4326
+Sem as 10 melhores                         0.2618                          0.2805
+Mediana por operação                       0.0032                          0.0047
+Média aparada 10%                          0.0016                          0.0024
+Acerto                                     0.5376                          0.5499
+Retorno médio por semana em cada regime:
+Bot            Régua (regressão logística) Régua + filtro de volatilidade
+Regime                                                                   
+Alta forte                          -0.17%                         -0.16%
+Alta moderada                       -0.27%                         +0.04%
+Lateral                             -1.06%                         -0.35%
+Queda moderada                      -0.00%                         +0.47%
+Queda forte                         +3.08%                         +1.82%
+
+Robustez sem as melhores operações, Amostra B 2024-2025:
+                      Régua (regressão logística)  Régua + filtro de volatilidade
+Operações                                270.0000                        191.0000
+Soma                                       0.1399                          0.0003
+Sem a melhor                               0.1100                         -0.0296
+Sem as 5 melhores                         -0.0077                         -0.1473
+Sem as 10 melhores                        -0.1510                         -0.2906
+Mediana por operação                       0.0039                          0.0027
+Média aparada 10%                          0.0013                          0.0005
+Acerto                                     0.5370                          0.5236
+Retorno médio por semana em cada regime:
+Bot            Régua (regressão logística) Régua + filtro de volatilidade
+Regime                                                                   
+Alta forte                          +1.63%                         +0.88%
+Alta moderada                       -1.42%                         -1.03%
+Lateral                             -1.11%                         -0.78%
+Queda moderada                      +0.58%                         -0.28%
+Queda forte                         +1.48%                         +1.54%
+
+
+######## FRENTE 2: LUNA ########
+
+Luna x Luna sem calendário, Treino 2021-2023, retorno médio por semana em cada regime:
+Bot            Luna (LightGBM + meta-labeling) Luna sem calendário
+Regime                                                            
+Alta forte                              +0.42%              +0.51%
+Alta moderada                           -0.03%              -0.92%
+Lateral                                 -0.17%              -0.24%
+Queda moderada                          +0.40%              -0.47%
+Queda forte                             +0.30%              -0.06%
+
+Luna x Luna sem calendário, Amostra B 2024-2025, retorno médio por semana em cada regime:
+Bot            Luna (LightGBM + meta-labeling) Luna sem calendário
+Regime                                                            
+Alta forte                              +1.06%              +0.65%
+Alta moderada                           -1.92%              -1.81%
+Lateral                                 +0.43%              +0.59%
+Queda moderada                          -0.27%              -0.39%
+Queda forte                             -1.37%              +1.58%
+
+Vendas (short) da Luna, Treino 2021-2023: 235 operações, soma +33.6%, acerto 54% | compras: 200, soma -4.4%, acerto 50%
+  vendas por regime:
+                count     sum    mean
+regime                               
+Alta forte         44 -0.4072 -0.0093
+Alta moderada      38  0.0107  0.0003
+Lateral            58  0.0498  0.0009
+Queda moderada     28  0.1505  0.0054
+Queda forte        67  0.5327  0.0080
+  vendas por motivo de saída:
+               count     sum    mean
+motivo                              
+alvo              87  2.1496  0.0247
+fim da semana     11 -0.0541 -0.0049
+stop              56 -1.6019 -0.0286
+tempo             81 -0.1572 -0.0019
+  vendas contra ou a favor da tendência de 6 semanas:
+                                     count     sum    mean
+tendencia                                                 
+a favor (6 sem. em queda)              107  0.2070  0.0019
+contra a tendência (6 sem. em alta)    128  0.1294  0.0010
+
+Vendas (short) da Luna, Amostra B 2024-2025: 141 operações, soma -15.9%, acerto 50% | compras: 175, soma -0.9%, acerto 52%
+  vendas por regime:
+                count     sum    mean
+regime                               
+Alta forte         22 -0.2002 -0.0091
+Alta moderada      30 -0.2646 -0.0088
+Lateral            42  0.0205  0.0005
+Queda moderada     24  0.1233  0.0051
+Queda forte        23  0.1620  0.0070
+  vendas por motivo de saída:
+               count     sum    mean
+motivo                              
+alvo              55  1.1313  0.0206
+fim da semana      3 -0.0252 -0.0084
+stop              39 -1.0580 -0.0271
+tempo             44 -0.2070 -0.0047
+  vendas contra ou a favor da tendência de 6 semanas:
+                                     count     sum    mean
+tendencia                                                 
+a favor (6 sem. em queda)               56  0.0162  0.0003
+contra a tendência (6 sem. em alta)     85 -0.1751 -0.0021
+
+
+######## FRENTE 3: COMITÊ ########
+Queda mínima de 6 semanas escolhida em cada período (comitê simples): {'2020': 0.1, '2021': 0.15, '2022': 0.15, '2023': 0.15, '2024-25': 0.15}
+
+Treino 2021-2023:
+                                       Sharpe Excesso médio Queda máxima
+Comitê simples (tendência 6 sem + vol)  +0.61        +0.01%       -29.7%
+Comitê confiança (Luna, senão Régua)    +0.62        +0.18%       -63.9%
+Comitê v0.3 (detector LightGBM)         +0.64        +0.08%       -40.1%
+Régua (regressão logística)             +0.57        +0.11%       -62.2%
+Luna (LightGBM + meta-labeling)         +0.37        -0.06%       -37.9%
+  Comitê simples (tendência 6 sem + vol) superou a Régua sozinha (Sharpe E excesso)? NÃO
+  Comitê confiança (Luna, senão Régua) superou a Régua sozinha (Sharpe E excesso)? SIM
+  Comitê simples (tendência 6 sem + vol): Luna 52%, HOLD 35%, Régua 13%
+  Comitê confiança (Luna, senão Régua): Régua 92%, Luna 8%
+
+Amostra B 2024-2025:
+                                       Sharpe Excesso médio Queda máxima
+Comitê simples (tendência 6 sem + vol)  -0.12        -0.69%       -25.6%
+Comitê confiança (Luna, senão Régua)    -0.04        -0.66%       -27.2%
+Comitê v0.3 (detector LightGBM)         +0.31        -0.47%       -23.5%
+Régua (regressão logística)             +0.31        -0.48%       -18.4%
+Luna (LightGBM + meta-labeling)         -0.41        -0.84%       -31.7%
+  Comitê simples (tendência 6 sem + vol) superou a Régua sozinha (Sharpe E excesso)? NÃO
+  Comitê confiança (Luna, senão Régua) superou a Régua sozinha (Sharpe E excesso)? NÃO
+  Comitê simples (tendência 6 sem + vol): Luna 60%, HOLD 32%, Régua 8%
+  Comitê confiança (Luna, senão Régua): Régua 88%, Luna 12%
+
+Quando o detector simples passou o comando para a Régua, a semana era:
+Benchmark (buy and hold)
+Alta forte        17%
+Alta moderada     18%
+Lateral           21%
+Queda moderada    15%
+Queda forte       30%
+
+
+######## FRENTE 4: XAVIER (experimento controlado) ########
+Treino 2021-2023 | Xavier [sharpe_dd]: Sharpe -0.89, excesso -0.63%
+Treino 2021-2023 | Xavier [sharpe_dd] sem calendário: Sharpe -0.24, excesso -0.35%
+Amostra B 2024-2025 | Xavier [sharpe_dd]: Sharpe -0.46, excesso -0.86%
+Amostra B 2024-2025 | Xavier [sharpe_dd] sem calendário: Sharpe -0.72, excesso -1.00%
+
+Tabelas em D:\Trading Bot\empresa_trading\relatorios. Lembrete: resultado passado não garante resultado futuro.
