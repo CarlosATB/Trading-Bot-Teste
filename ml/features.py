@@ -134,6 +134,7 @@ def _montar(spot, eth, perp, funding, metricas):
     f["short_semanas_caindo"] = (logc.diff(168) < 0).astype(float) + (logc.diff(168).shift(168) < 0)
     if "funding_z" in f:
         f["short_funding_lotado"] = f["funding_z"].clip(lower=0)  # muitos comprados alavancados pagando caro
+    if "basis_z" in f:
         f["short_basis_negativo"] = f["basis_z"].clip(upper=0)
     if "oi_var_24h" in f:
         f["short_oi_sobe_preco_cai"] = f["oi_var_24h"] * (logc.diff(24) < 0)
