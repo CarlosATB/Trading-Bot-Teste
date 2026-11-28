@@ -44,12 +44,20 @@ HORIZONTE = 24                            # barreira de tempo: 24 horas
 K_BARREIRA = 1.0                          # largura = 1 desvio padrão esperado em 24h
 
 
-def carregar():
+def carregar(ate=None):
+    """Dados até FIM_DADOS (2025). Com `ate`, emenda também os dados de 2026 até essa data (v0.3)."""
     spot = baixar_binance("BTCUSDT", "1h", INICIO_DADOS, FIM_DADOS)
     eth = baixar_binance("ETHUSDT", "1h", INICIO_DADOS, FIM_DADOS)
     perp = baixar_binance("BTCUSDT", "1h", "2019-09-01", FIM_DADOS, mercado="futuros")
     funding = baixar_funding("BTCUSDT", "2019-09-01", FIM_DADOS)
     metricas = baixar_metricas("BTCUSDT", "2020-06-01", FIM_DADOS)
+    if ate is not None:
+        emenda = lambda a, b: pd.concat([a, b[b.index > a.index[-1]]])
+        spot = emenda(spot, baixar_binance("BTCUSDT", "1h", FIM_DADOS, ate))
+        eth = emenda(eth, baixar_binance("ETHUSDT", "1h", FIM_DADOS, ate))
+        perp = emenda(perp, baixar_binance("BTCUSDT", "1h", FIM_DADOS, ate, mercado="futuros"))
+        funding = emenda(funding, baixar_funding("BTCUSDT", FIM_DADOS, ate))
+        metricas = emenda(metricas, baixar_metricas("BTCUSDT", FIM_DADOS, ate))
     feats = montar_features(spot, eth, perp, funding, metricas)
     rot = triple_barrier(spot, HORIZONTE, K_BARREIRA)
     return spot, funding, feats, rot

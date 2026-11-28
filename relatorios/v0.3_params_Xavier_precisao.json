@@ -1,0 +1,62 @@
+{
+  "por_periodo": {
+    "2020": {
+      "n_estimators": 100,
+      "learning_rate": 0.018252300358690837,
+      "max_depth": 5,
+      "min_child_weight": 87.73088938275735,
+      "subsample": 0.5908817857619763,
+      "colsample_bytree": 0.34058865326281884,
+      "reg_lambda": 0.5275742551187864,
+      "gamma": 4.616645661316758
+    },
+    "2021": {
+      "n_estimators": 350,
+      "learning_rate": 0.021485617651261335,
+      "max_depth": 2,
+      "min_child_weight": 132.9364367540003,
+      "subsample": 0.8715581897808873,
+      "colsample_bytree": 0.48159576078485894,
+      "reg_lambda": 25.850508636005127,
+      "gamma": 1.1220041849182274
+    },
+    "2022": {
+      "n_estimators": 350,
+      "learning_rate": 0.021485617651261335,
+      "max_depth": 2,
+      "min_child_weight": 132.9364367540003,
+      "subsample": 0.8715581897808873,
+      "colsample_bytree": 0.48159576078485894,
+      "reg_lambda": 25.850508636005127,
+      "gamma": 1.1220041849182274
+    },
+    "2023": {
+      "n_estimators": 350,
+      "learning_rate": 0.019221215036612258,
+      "max_depth": 2,
+      "min_child_weight": 46.28006856513008,
+      "subsample": 0.8787658261333094,
+      "colsample_bytree": 0.40194597476372357,
+      "reg_lambda": 1.451510256319878,
+      "gamma": 0.9850890974812676
+    },
+    "2024-25": {
+      "n_estimators": 350,
+      "learning_rate": 0.021485617651261335,
+      "max_depth": 2,
+      "min_child_weight": 132.9364367540003,
+      "subsample": 0.8715581897808873,
+      "colsample_bytree": 0.48159576078485894,
+      "reg_lambda": 25.850508636005127,
+      "gamma": 1.1220041849182274
+    }
+  },
+  "tentativas": {
+    "2020": 15,
+    "2021": 15,
+    "2022": 15,
+    "2023": 15,
+    "2024-25": 15
+  },
+  "tentativas_total": 75
+}

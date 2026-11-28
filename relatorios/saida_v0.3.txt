@@ -1,0 +1,266 @@
+Regua2 [sharpe_dd] 2020 (validado em (2018, 2019)): padrão -4.794 | melhor -1.708 -> novos (48s)
+Regua2 [sharpe_dd] 2021 (validado em (2019, 2020)): padrão -3.000 | melhor -1.388 -> novos (128s)
+Regua2 [sharpe_dd] 2022 (validado em (2020, 2021)): padrão -1.424 | melhor -0.287 -> novos (247s)
+Regua2 [sharpe_dd] 2023 (validado em (2021, 2022)): padrão -0.908 | melhor +0.203 -> novos (398s)
+Regua2 [sharpe_dd] 2024-25 (validado em (2022, 2023)): padrão -2.261 | melhor -1.636 -> novos (536s)
+Salvo em D:\Trading Bot\empresa_trading\relatorios\v0.3_params_Regua2_sharpe_dd.json
+Xavier [precisao] 2020 (validado em (2018, 2019)): padrão -1.209 | melhor -1.038 -> novos (85s)
+Xavier [precisao] 2021 (validado em (2019, 2020)): padrão -1.088 | melhor -1.034 -> novos (178s)
+Xavier [precisao] 2022 (validado em (2020, 2021)): padrão -1.086 | melhor -1.050 -> novos (274s)
+Xavier [precisao] 2023 (validado em (2021, 2022)): padrão -1.064 | melhor -1.040 -> novos (372s)
+Xavier [precisao] 2024-25 (validado em (2022, 2023)): padrão -1.039 | melhor -1.017 -> novos (469s)
+Salvo em D:\Trading Bot\empresa_trading\relatorios\v0.3_params_Xavier_precisao.json
+Xavier [sharpe] 2020 (validado em (2018, 2019)): padrão -1.627 | melhor -0.783 -> novos (119s)
+Xavier [sharpe] 2021 (validado em (2019, 2020)): padrão -0.377 | melhor +0.436 -> novos (256s)
+Xavier [sharpe] 2022 (validado em (2020, 2021)): padrão +0.106 | melhor +1.276 -> novos (365s)
+Xavier [sharpe] 2023 (validado em (2021, 2022)): padrão -0.320 | melhor +0.771 -> novos (483s)
+Xavier [sharpe] 2024-25 (validado em (2022, 2023)): padrão -1.111 | melhor +0.262 -> novos (603s)
+Salvo em D:\Trading Bot\empresa_trading\relatorios\v0.3_params_Xavier_sharpe.json
+Xavier [sharpe_dd] 2020 (validado em (2018, 2019)): padrão -3.062 | melhor -2.128 -> novos (119s)
+Xavier [sharpe_dd] 2021 (validado em (2019, 2020)): padrão -1.359 | melhor -0.349 -> novos (255s)
+Xavier [sharpe_dd] 2022 (validado em (2020, 2021)): padrão -0.640 | melhor +0.685 -> novos (364s)
+Xavier [sharpe_dd] 2023 (validado em (2021, 2022)): padrão -1.395 | melhor +0.283 -> novos (481s)
+Xavier [sharpe_dd] 2024-25 (validado em (2022, 2023)): padrão -2.350 | melhor -1.603 -> novos (622s)
+Salvo em D:\Trading Bot\empresa_trading\relatorios\v0.3_params_Xavier_sharpe_dd.json
+Carregando dados...
+  treinando o detector de regime (walk-forward)...
+
+(DSR leva em conta 535 tentativas desde a v0.1. Acima de 95% é evidência forte.)
+
+=== Treino 2021-2023 (156 semanas) ===
+                                                    Semanas Ganhou do Bench Excesso médio Retorno encadeado Queda máxima Sharpe (anual) Capture Downside DSR
+Régua (regressão logística)                             156             48%        +0.11%           +48.28%      -62.24%           0.57     -5%     -17%  2%
+Comitê (Luna + Régua + HOLD)                            156             47%        +0.08%           +48.86%      -40.06%           0.64     +2%      -8%  2%
+Luna (LightGBM + meta-labeling)                         156             50%        -0.06%           +20.41%      -37.87%           0.37     +3%      -2%  1%
+Xavier [precisao]                                       156             47%        -0.20%            -2.91%      -32.91%           0.08     -6%      -8%  0%
+Xavier [sharpe_dd]                                      156             45%        -0.63%           -49.50%      -57.55%          -0.89     -9%      +3%  0%
+Xavier [sharpe]                                         156             43%        -0.82%           -63.92%      -70.17%          -1.17     -7%     +12%  0%
+Régua 2 (logística elastic-net + features de short)     156             41%        -1.00%           -74.92%      -80.11%          -1.13    -13%     +11%  0%
+Retorno médio por semana em cada regime:
+Bot                                 Comitê (Luna + Régua + HOLD) Luna (LightGBM + meta-labeling) Régua (regressão logística) Régua 2 (logística elastic-net + features de short) Xavier [precisao] Xavier [sharpe] Xavier [sharpe_dd]
+Alta forte (BTC +11.6%, 37 sem.)                          +0.46%                          +0.42%                      -0.17%                                              +0.53%            -0.14%          -0.16%             -0.28%
+Alta moderada (BTC +3.0%, 23 sem.)                        -0.25%                          -0.03%                      -0.27%                                              -2.20%            -1.15%          -0.80%             -0.79%
+Lateral (BTC -0.1%, 38 sem.)                              -0.03%                          -0.17%                      -1.06%                                              -2.18%            -0.36%          -0.72%             -0.61%
+Queda moderada (BTC -2.9%, 23 sem.)                       +0.04%                          +0.40%                      -0.00%                                              -0.64%            -0.82%          -1.46%             -0.91%
+Queda forte (BTC -11.2%, 35 sem.)                         +1.10%                          +0.30%                      +3.08%                                              +0.26%            +1.99%          -0.18%             +0.35%
+
+=== Amostra B 2024-2025 (84 semanas) ===
+                                                    Semanas Ganhou do Bench Excesso médio Retorno encadeado Queda máxima Sharpe (anual) Capture Downside DSR
+Comitê (Luna + Régua + HOLD)                             84             42%        -0.47%            +7.95%      -23.52%           0.31     +7%      +0%  0%
+Régua (regressão logística)                              84             43%        -0.48%            +8.14%      -18.45%           0.31     +6%      +0%  0%
+Luna (LightGBM + meta-labeling)                          84             43%        -0.84%           -20.87%      -31.68%          -0.41     -6%      +3%  0%
+Xavier [sharpe_dd]                                       84             45%        -0.86%           -22.07%      -22.03%          -0.46    -10%      -2%  0%
+Xavier [sharpe]                                          84             40%        -1.08%           -32.72%      -35.12%          -1.62     -8%     +13%  0%
+Xavier [precisao]                                        84             43%        -1.09%           -33.26%      -35.65%          -1.50    -11%      +9%  0%
+Régua 2 (logística elastic-net + features de short)      84             40%        -1.28%           -43.82%      -47.02%          -1.70     -9%     +22%  0%
+Retorno médio por semana em cada regime:
+Bot                                 Comitê (Luna + Régua + HOLD) Luna (LightGBM + meta-labeling) Régua (regressão logística) Régua 2 (logística elastic-net + features de short) Xavier [precisao] Xavier [sharpe] Xavier [sharpe_dd]
+Alta forte (BTC +8.9%, 19 sem.)                           +1.79%                          +1.06%                      +1.63%                                              -0.09%            -0.07%          -0.33%             +0.53%
+Alta moderada (BTC +3.0%, 14 sem.)                        -1.01%                          -1.92%                      -1.42%                                              -0.85%            -1.59%          -0.35%             -1.92%
+Lateral (BTC -0.2%, 23 sem.)                              +0.18%                          +0.43%                      -1.11%                                              -0.91%            -0.08%          -0.56%             +0.48%
+Queda moderada (BTC -3.3%, 16 sem.)                       -0.25%                          -0.27%                      +0.58%                                              -0.74%            -0.45%          -0.64%             +0.03%
+Queda forte (BTC -8.4%, 12 sem.)                          -0.52%                          -1.37%                      +1.48%                                              -0.65%            -0.47%          -0.29%             -1.17%
+
+
+######## FRENTE 1: LUNA COMO REFERÊNCIA ########
+
+Concentração (Treino 2021-2023):
+Semanas                             156
+Excesso médio                    -0.06%
+Sem a melhor semana              -0.25%
+Sem as 2 melhores                -0.42%
+Sem as 3 melhores                -0.58%
+Peso das 3 melhores no total        nan
+IC 95% do excesso (baixo)        -1.53%
+IC 95% do excesso (alto)         +1.37%
+Semanas ganhando do BTC         +50.00%
+
+Concentração (Amostra B 2024-2025):
+Semanas                              84
+Excesso médio                    -0.84%
+Sem a melhor semana              -1.07%
+Sem as 2 melhores                -1.23%
+Sem as 3 melhores                -1.40%
+Peso das 3 melhores no total        nan
+IC 95% do excesso (baixo)        -2.30%
+IC 95% do excesso (alto)         +0.59%
+Semanas ganhando do BTC         +42.86%
+
+Operações da Luna na amostra B, resumo:
+Operações                  316.000000
+Soma dos retornos           -0.167593
+Peso das 10 melhores              NaN
+Soma sem as 10 melhores     -0.463972
+
+Operações da Luna na amostra B, por lado:
+               Operações  Soma dos retornos  Retorno médio    Acerto
+lado_txt                                                            
+compra               175          -0.008681      -0.000050  0.520000
+venda (short)        141          -0.158912      -0.001127  0.496454
+
+Operações da Luna na amostra B, por regime:
+                Operações  Soma dos retornos  Retorno médio    Acerto
+regime                                                               
+Alta forte             75           0.203650       0.002715  0.533333
+Alta moderada          50          -0.266106      -0.005322  0.360000
+Lateral                81           0.100375       0.001239  0.530864
+Queda moderada         59          -0.041778      -0.000708  0.542373
+Queda forte            51          -0.163733      -0.003210  0.549020
+
+Operações da Luna na amostra B, por saída:
+               Operações  Soma dos retornos  Retorno médio    Acerto
+motivo                                                              
+alvo                 124           2.567747       0.020708  1.000000
+fim da semana         13          -0.109289      -0.008407  0.076923
+stop                  90          -2.359736      -0.026219  0.000000
+tempo                 89          -0.266314      -0.002992  0.404494
+
+Operações da Luna na amostra B, 10 melhores:
+                entrada               saida lado_txt   tamanho   retorno motivo          regime
+744 2024-08-07 20:00:00 2024-08-08 03:00:00   compra  0.617091  0.030367   alvo         Lateral
+742 2024-08-05 13:00:00 2024-08-05 14:00:00   compra  0.686785  0.030074   alvo         Lateral
+696 2024-03-05 20:00:00 2024-03-06 00:00:00   compra  0.719347  0.029943   alvo      Alta forte
+702 2024-03-20 08:00:00 2024-03-20 20:00:00   compra  0.722556  0.029930   alvo  Queda moderada
+853 2025-03-13 16:00:00 2025-03-14 16:00:00   compra  0.787939  0.029676   alvo   Alta moderada
+745 2024-08-15 21:00:00 2024-08-16 14:00:00   compra  0.828717  0.029522   alvo         Lateral
+867 2025-04-08 21:00:00 2025-04-09 18:00:00   compra  0.866562  0.029382   alvo      Alta forte
+834 2025-02-03 15:00:00 2025-02-03 19:00:00   compra  0.921576  0.029182   alvo  Queda moderada
+703 2024-03-25 14:00:00 2024-03-25 18:00:00   compra  0.927788  0.029160   alvo      Alta forte
+796 2024-12-06 07:00:00 2024-12-06 19:00:00   compra  0.932252  0.029144   alvo   Alta moderada
+
+Features que mais pesaram nas decisões da Luna (SHAP, amostra B), top 15:
+                    posição  % do total  nova na v0.2
+dia_sin                   1    0.096965         False
+top_ls_posicoes           2    0.078660         False
+ls_contas                 3    0.066139         False
+alta_do_fundo_168h        4    0.045450          True
+correl_eth_168h           5    0.040210         False
+vol_168h                  6    0.037715         False
+assimetria_168h           7    0.036121         False
+dia_cos                   8    0.034132         False
+inclinacao_168h           9    0.028182          True
+funding_3d               10    0.025437         False
+media_72_acima_500       11    0.025045          True
+dist_media_1000h         12    0.024984          True
+vol_razao                13    0.024147         False
+eth_btc_24h              14    0.023445         False
+dist_media_168h          15    0.022421         False
+
+As 9 features novas da v0.2:
+                      posição  % do total
+alta_do_fundo_168h          4    0.045450
+inclinacao_168h             9    0.028182
+media_72_acima_500         11    0.025045
+dist_media_1000h           12    0.024984
+eficiencia_168h            20    0.015031
+eficiencia_24h             25    0.012939
+queda_do_topo_168h         26    0.012752
+ret_1008h                  27    0.012736
+horas_positivas_168h       37    0.009626
+Peso somado das 9 novas: 18.7%
+
+
+######## FRENTE 2: XAVIER EM RECUPERAÇÃO ########
+
+Sharpe anual por janela (cada janela fora da escolha dos parâmetros):
+                     2021   2022   2023 2024 (B) 2025 (B)
+Xavier [precisao]   +0.32  +0.50  -1.17    -1.64    -1.35
+Xavier [sharpe]     -1.21  -1.38  -1.27    -1.78    -1.44
+Xavier [sharpe_dd]  -1.08  -0.77  -0.92    -1.11    +0.33
+
+Excesso médio por semana contra o BTC, por janela:
+                      2021    2022    2023 2024 (B) 2025 (B)
+Xavier [precisao]   -0.78%  +2.23%  -2.06%   -1.38%   -0.78%
+Xavier [sharpe]     -1.83%  +1.38%  -2.02%   -1.41%   -0.74%
+Xavier [sharpe_dd]  -1.59%  +1.64%  -1.93%   -1.51%   -0.18%
+
+Janelas vencidas (melhor Sharpe): {'Xavier [sharpe_dd]': 3, 'Xavier [precisao]': 2}
+Sharpe mediano: {'Xavier [precisao]': -1.17, 'Xavier [sharpe]': -1.38, 'Xavier [sharpe_dd]': -0.92}
+
+
+######## FRENTE 3: COMITÊ LUNA + RÉGUA + HOLD ########
+Limiares escolhidos (alta, queda) com os anos anteriores: {'2020': (0.6, 0.35), '2021': (0.5, 0.25), '2022': (0.5, 0.25), '2023': (0.5, 0.35), '2024-25': (0.5, 0.35), '2026': (0.6, 0.25)}
+
+Treino 2021-2023: quem comandou o tempo todo -> Luna 73%, Régua 20%, HOLD 7%
+                                Sharpe Excesso médio Queda máxima
+Comitê (Luna + Régua + HOLD)     +0.64        +0.08%       -40.1%
+Luna (LightGBM + meta-labeling)  +0.37        -0.06%       -37.9%
+Régua (regressão logística)      +0.57        +0.11%       -62.2%
+BTC                              +0.20        +0.00%       -78.9%
+O comitê superou a Luna (Sharpe E excesso, com custos)? SIM
+
+Amostra B 2024-2025: quem comandou o tempo todo -> Luna 81%, HOLD 13%, Régua 6%
+                                Sharpe Excesso médio Queda máxima
+Comitê (Luna + Régua + HOLD)     +0.31        -0.47%       -23.5%
+Luna (LightGBM + meta-labeling)  -0.41        -0.84%       -31.7%
+Régua (regressão logística)      +0.31        -0.48%       -18.4%
+BTC                              +0.76        +0.00%       -37.5%
+O comitê superou a Luna (Sharpe E excesso, com custos)? SIM
+
+Acerto do detector na amostra B (linha = regime que aconteceu; coluna = previsto):
+col_0          Alta forte Alta moderada Lateral Queda moderada Queda forte
+fechamento                                                                
+Alta forte            26%           14%     22%            29%          8%
+Alta moderada         29%           13%     25%            24%          9%
+Lateral               30%           15%     27%            19%          9%
+Queda moderada        32%            8%     26%            20%         14%
+Queda forte           28%           18%     29%            15%         11%
+
+
+######## FRENTE 4: RÉGUA EVOLUINDO SOZINHA ########
+
+Régua original, Treino 2021-2023: operações por regime
+                Operações  Soma dos retornos  Retorno médio    Acerto
+regime                                                               
+Alta forte            161          -0.066079      -0.000410  0.527950
+Alta moderada          80          -0.048157      -0.000602  0.525000
+Lateral               118          -0.405481      -0.003436  0.432203
+Queda moderada         81           0.013687       0.000169  0.543210
+Queda forte           211           1.076385       0.005101  0.606635
+Operações                  651.000000
+Soma dos retornos            0.570355
+Peso das 10 melhores         0.541053
+Soma sem as 10 melhores      0.261763
+
+Régua original, Amostra B 2024-2025: operações por regime
+                Operações  Soma dos retornos  Retorno médio    Acerto
+regime                                                               
+Alta forte             58           0.313805       0.005410  0.655172
+Alta moderada          33          -0.194844      -0.005904  0.393939
+Lateral                76          -0.253540      -0.003336  0.434211
+Queda moderada         54           0.093986       0.001740  0.574074
+Queda forte            49           0.180490       0.003683  0.612245
+Operações                  270.000000
+Soma dos retornos            0.139896
+Peso das 10 melhores         2.079236
+Soma sem as 10 melhores     -0.150981
+
+O que puxa a Régua para o short (coeficientes padronizados, top 12):
+                    baixa  tempo   alta  força_short
+dist_media_168h    -0.193 -0.220  0.412       -0.605
+posicao_faixa_168h  0.223 -0.096 -0.127        0.350
+boll_z_20          -0.236  0.123  0.114       -0.350
+ret_168h           -0.195  0.097  0.098       -0.293
+ls_contas           0.150 -0.032 -0.118        0.268
+dist_media_1000h    0.120  0.020 -0.140        0.260
+inclinacao_168h     0.042  0.142 -0.184        0.227
+rsi_14_168          0.051  0.120 -0.171        0.222
+negocios_z          0.239 -0.271  0.032        0.207
+agressao_1h         0.116 -0.026 -0.090        0.205
+funding_z           0.089  0.020 -0.110        0.199
+ret_1008h          -0.096  0.001  0.095       -0.191
+
+Régua 2 contra a Régua original, por janela fora do treino:
+                 Sharpe Excesso médio
+2021     Régua    +1.28        -0.08%
+         Régua 2  -0.79        -1.65%
+2022     Régua    +1.03        +2.70%
+         Régua 2  -0.55        +1.64%
+2023     Régua    -1.35        -2.29%
+         Régua 2  -2.61        -3.00%
+2024 (B) Régua    +0.49        -0.68%
+         Régua 2  -2.03        -1.68%
+2025 (B) Régua    +0.13        -0.27%
+         Régua 2  -1.35        -0.86%
+
+Tabelas em D:\Trading Bot\empresa_trading\relatorios. Lembrete: resultado passado não garante resultado futuro.

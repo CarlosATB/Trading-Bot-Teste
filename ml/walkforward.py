@@ -76,7 +76,7 @@ def pesos_por_regime(regimes):
 def prever_walkforward(estagiario, feats, rot, semanas, meia_vida_dias=365, reforco_erro=1.0,
                        inicio_treino=None, log=print, params_por_semana=None, regime=None):
     """Gera as probabilidades fora da amostra, semana a semana. Devolve DataFrame com p_baixa, p_tempo, p_alta."""
-    X_all = feats.to_numpy()
+    X_all = feats[estagiario.selecionar_colunas(feats.columns)].to_numpy()
     y_all = rot["rotulo"].to_numpy()
     u_all = unicidade(rot).to_numpy()
     valido = rot["valido"].to_numpy()
@@ -138,7 +138,8 @@ def operar(estagiario, previsoes, feats, rot, spot, funding, semanas, regra=Regr
         dec["largura"] = ctx["largura"]
 
         if usa_meta:
-            X_meta = pd.concat([feats.loc[idx], previsoes.loc[idx], dec[["ev", "tempo_esperado"]]], axis=1)
+            cols = estagiario.selecionar_colunas(feats.columns)
+            X_meta = pd.concat([feats.loc[idx, cols], previsoes.loc[idx], dec[["ev", "tempo_esperado"]]], axis=1)
             dec["lado_primario"] = dec["lado"]
             passado = [h for h in historico_meta if h.index.max() < semana]
             if passado:

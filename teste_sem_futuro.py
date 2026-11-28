@@ -71,9 +71,21 @@ def teste_purging():
     assert rot.index[treino].max() <= semana - pd.Timedelta("2h")
 
 
+def teste_detector_regime_purging():
+    """O alvo do detector (regime das próximas 168h) só pode entrar no treino depois de terminar."""
+    from ml.comite import rotulo_regime_futuro
+    df = _dados_ml()
+    reg, fim = rotulo_regime_futuro(df)
+    assert ((fim - df.index) == pd.Timedelta(hours=169)).all()
+    semana = pd.Timestamp("2021-03-01")
+    treino = (fim <= semana) & (df.index < semana) & (reg != "nan")
+    assert df.index[treino].max() <= semana - pd.Timedelta(hours=169)
+
+
 if __name__ == "__main__":
     teste_sem_olhar_o_futuro()
     teste_custos_benchmark()
     teste_features_sem_futuro()
     teste_purging()
+    teste_detector_regime_purging()
     print("OK: ninguém olha o futuro (estratégias, features e rótulos) e os custos do Benchmark batem.")
