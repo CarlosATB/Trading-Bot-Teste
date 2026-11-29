@@ -18,7 +18,7 @@ Nenhum bot está pronto para a prova final de 2026, que continua guardada.
 | 1. Luna | Referência, sem mexer nela | Rodada exatamente como na v0.2. Análise de SHAP das features, das operações, da concentração em poucas semanas e do resultado na amostra B. |
 | 2. Xavier | Validar em 2 anos e comparar objetivos | Os parâmetros de cada período são escolhidos com os 2 anos anteriores. Três objetivos comparados em 5 janelas: precisão, Sharpe e Sharpe - 2 × queda máxima. |
 | 3. Comitê | Luna + Régua + HOLD, sem olhar o futuro | Um detector de regime (LightGBM) estima, só com dados até aquele candle, o regime das próximas 168h. Queda forte provável: a Régua opera. Alta ou lateral provável: a Luna opera. No resto, HOLD. Os limiares de cada ano são escolhidos com os 2 anos anteriores. |
-| 4. Régua 2 | Linha própria, sem mexer na Régua | 12 features de short (queda rápida, rompimento de fundo, funding lotado, OI subindo com o preço caindo, candle de liquidação...) e regularização elastic-net, escolhida com os 2 anos anteriores. |
+| 4. Régua 2 | Linha própria, sem mexer na Régua | 11 features de short (queda rápida, rompimento de fundo, funding lotado, OI subindo com o preço caindo, candle de liquidação...) e regularização elastic-net, escolhida com os 2 anos anteriores. |
 | Lucas e Tereza | Demitidos | Retirados do plano. |
 
 A regra para todos, os custos (0,15% por lado) e as regras do RH não mudaram.

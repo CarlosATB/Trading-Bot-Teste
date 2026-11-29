@@ -82,10 +82,42 @@ def teste_detector_regime_purging():
     assert df.index[treino].max() <= semana - pd.Timedelta(hours=169)
 
 
+def teste_panico_sem_futuro():
+    """O sinal de pânico do candle t não pode mudar se bagunçarmos os preços depois de t,
+    e as probabilidades só usam sinais com rótulo já encerrado."""
+    from ml.features import montar_features
+    from ml.panico import CompradoraDePanico
+    from ml.rotulos import triple_barrier
+    df = dados_sinteticos("1h", "2020-01-01", "2021-09-01")
+    df["volume_usdt"] = df["volume"] * df["fechamento"]
+    df["negocios"] = df["volume"] / 2
+    df["compra_agressora"] = df["volume"] * 0.5
+    df["compra_agressora_usdt"] = df["volume_usdt"] * 0.5
+    funding = pd.Series(np.random.default_rng(5).normal(0, 1e-4, len(df) // 8),
+                        index=df.index[::8][: len(df) // 8], name="funding")
+    corte = len(df) * 3 // 4
+    b = df.copy()
+    b.iloc[corte + 1:] *= np.random.default_rng(2).uniform(0.5, 1.5, size=(len(df) - corte - 1, 1))
+    e = CompradoraDePanico()
+    sa = e.sinal(montar_features(df, funding=funding)).iloc[: corte + 1]
+    sb = e.sinal(montar_features(b, funding=funding)).iloc[: corte + 1]
+    assert sa.equals(sb)
+    rot = triple_barrier(df)
+    semana = df.index[corte].normalize()
+    idx = df.index[(df.index >= semana) & (df.index < semana + pd.Timedelta("7D"))]
+    p1, _ = e.probabilidades(sa.reindex(df.index).fillna(False), rot, semana, idx)
+    rot2 = rot.copy()
+    depois = rot2.index >= semana
+    rot2.loc[depois, "rotulo"] = 1  # mudar os desfechos futuros não pode mudar as probabilidades
+    p2, _ = e.probabilidades(sa.reindex(df.index).fillna(False), rot2, semana, idx)
+    pd.testing.assert_frame_equal(p1, p2)
+
+
 if __name__ == "__main__":
     teste_sem_olhar_o_futuro()
     teste_custos_benchmark()
     teste_features_sem_futuro()
     teste_purging()
     teste_detector_regime_purging()
+    teste_panico_sem_futuro()
     print("OK: ninguém olha o futuro (estratégias, features e rótulos) e os custos do Benchmark batem.")
